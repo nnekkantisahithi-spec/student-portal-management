@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Student Dashboard | Student Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h2 id="userName">Student</h2>
+    <span class="role-badge">Student</span>
+    <button class="nav-item active" data-view="overview" onclick="switchView('overview')">Overview</button>
+    <button class="nav-item" data-view="courses" onclick="switchView('courses')">My Courses</button>
+    <button class="nav-item" data-view="attendance" onclick="switchView('attendance')">Attendance</button>
+    <button class="nav-item" data-view="grades" onclick="switchView('grades')">Grades</button>
+    <button class="nav-item" data-view="fees" onclick="switchView('fees')">Fee Payment</button>
+    <button class="nav-item" data-view="timetable" onclick="switchView('timetable')">Timetable</button>
+    <button class="nav-item" data-view="notifications" onclick="switchView('notifications')">Notifications</button>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+
+  <main class="main">
+
+    <section id="view-overview">
+      <h1>Welcome back</h1>
+      <p class="page-subtitle">Here's a quick snapshot of your student profile.</p>
+      <div class="card" id="profileCard"></div>
+    </section>
+
+    <section id="view-courses" style="display:none">
+      <h1>My Courses</h1>
+      <p class="page-subtitle">Courses you're currently enrolled in.</p>
+      <div class="card"><table id="coursesTable"><thead><tr><th>Course</th><th>Code</th><th>Teacher</th></tr></thead><tbody></tbody></table></div>
+
+      <h1 style="margin-top:32px">Available Courses</h1>
+      <p class="page-subtitle">Enroll in a new course.</p>
+      <div class="card"><table id="availableTable"><thead><tr><th>Course</th><th>Code</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-attendance" style="display:none">
+      <h1>Attendance</h1>
+      <p class="page-subtitle">Your attendance record across all courses.</p>
+      <div class="card"><table id="attendanceTable"><thead><tr><th>Date</th><th>Course</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-grades" style="display:none">
+      <h1>Grades</h1>
+      <p class="page-subtitle">Your exam results.</p>
+      <div class="card"><table id="gradesTable"><thead><tr><th>Course</th><th>Exam</th><th>Marks</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-fees" style="display:none">
+      <h1>Fee Payment</h1>
+      <p class="page-subtitle">Outstanding and paid fee records.</p>
+      <div class="card"><table id="feesTable"><thead><tr><th>Description</th><th>Amount</th><th>Due Date</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-timetable" style="display:none">
+      <h1>Timetable</h1>
+      <p class="page-subtitle">Your weekly class schedule.</p>
+      <div class="card"><table id="timetableTable"><thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Room</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-notifications" style="display:none">
+      <h1>Notifications</h1>
+      <p class="page-subtitle">Announcements from your teachers and admin.</p>
+      <div id="notificationsList"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Teacher Dashboard | Student Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h2 id="userName">Teacher</h2>
+    <span class="role-badge">Teacher</span>
+    <button class="nav-item active" data-view="courses" onclick="switchView('courses')">My Courses</button>
+    <button class="nav-item" data-view="attendance" onclick="switchView('attendance')">Mark Attendance</button>
+    <button class="nav-item" data-view="grades" onclick="switchView('grades')">Enter Grades</button>
+    <button class="nav-item" data-view="timetable" onclick="switchView('timetable')">Timetable</button>
+    <button class="nav-item" data-view="notifications" onclick="switchView('notifications')">Post Notification</button>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+
+  <main class="main">
+
+    <section id="view-courses">
+      <h1>My Courses</h1>
+      <p class="page-subtitle">Courses assigned to you.</p>
+      <div class="card"><table id="coursesTable"><thead><tr><th>Course</th><th>Code</th><th>Students</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-attendance" style="display:none">
+      <h1>Mark Attendance</h1>
+      <p class="page-subtitle">Select a course and date, then mark each student.</p>
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label for="attCourse">Course</label>
+            <select id="attCourse" onchange="loadAttendanceRoster()"></select>
+          </div>
+          <div>
+            <label for="attDate">Date</label>
+            <input type="date" id="attDate" />
+          </div>
+        </div>
+        <div id="attendanceRoster" style="margin-top:16px"></div>
+        <button class="btn" style="margin-top:16px" onclick="submitAttendance()">Save Attendance</button>
+        <div id="attMsg"></div>
+      </div>
+    </section>
+
+    <section id="view-grades" style="display:none">
+      <h1>Enter Grades</h1>
+      <p class="page-subtitle">Add an exam result for a student.</p>
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label for="gradeCourse">Course</label>
+            <select id="gradeCourse" onchange="loadGradeRoster()"></select>
+          </div>
+          <div>
+            <label for="gradeStudent">Student</label>
+            <select id="gradeStudent"></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="examName">Exam Name</label>
+            <input type="text" id="examName" placeholder="e.g. Midterm" />
+          </div>
+          <div>
+            <label for="marks">Marks</label>
+            <input type="number" id="marks" placeholder="e.g. 85" />
+          </div>
+          <div>
+            <label for="maxMarks">Max Marks</label>
+            <input type="number" id="maxMarks" value="100" />
+          </div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="submitGrade()">Save Grade</button>
+        <div id="gradeMsg"></div>
+      </div>
+    </section>
+
+    <section id="view-timetable" style="display:none">
+      <h1>Timetable</h1>
+      <p class="page-subtitle">Your weekly teaching schedule.</p>
+      <div class="card"><table id="timetableTable"><thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Room</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section id="view-notifications" style="display:none">
+      <h1>Post Notification</h1>
+      <p class="page-subtitle">Send an announcement to your students.</p>
+      <div class="card">
+        <label for="notifTitle">Title</label>
+        <input type="text" id="notifTitle" placeholder="Announcement title" />
+        <label for="notifMessage">Message</label>
+        <textarea id="notifMessage" rows="4" placeholder="Write your announcement..."></textarea>
+        <button class="btn" style="margin-top:16px" onclick="postNotification()">Post</button>
+        <div id="notifMsg"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

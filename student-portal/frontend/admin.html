@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard | Student Portal</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <h2 id="userName">Admin</h2>
+    <span class="role-badge">Admin</span>
+    <button class="nav-item active" data-view="overview" onclick="switchView('overview')">Overview</button>
+    <button class="nav-item" data-view="users" onclick="switchView('users')">Users</button>
+    <button class="nav-item" data-view="courses" onclick="switchView('courses')">Courses</button>
+    <button class="nav-item" data-view="fees" onclick="switchView('fees')">Fees</button>
+    <button class="nav-item" data-view="timetable" onclick="switchView('timetable')">Timetable</button>
+    <button class="nav-item" data-view="notifications" onclick="switchView('notifications')">Notifications</button>
+    <button class="logout-btn" onclick="logout()">Log out</button>
+  </aside>
+
+  <main class="main">
+
+    <section id="view-overview">
+      <h1>Overview</h1>
+      <p class="page-subtitle">A snapshot of the whole portal.</p>
+      <div class="stat-grid" id="statGrid"></div>
+    </section>
+
+    <section id="view-users" style="display:none">
+      <h1>Users</h1>
+      <p class="page-subtitle">Manage students, teachers, and admins.</p>
+
+      <div class="card">
+        <h3>Add User</h3>
+        <div class="form-row">
+          <div><label>Name</label><input type="text" id="newUserName" /></div>
+          <div><label>Email</label><input type="email" id="newUserEmail" /></div>
+        </div>
+        <div class="form-row">
+          <div><label>Password</label><input type="password" id="newUserPassword" /></div>
+          <div><label>Role</label>
+            <select id="newUserRole">
+              <option value="student">Student</option>
+              <option value="teacher">Teacher</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="createUser()">Add User</button>
+        <div id="userMsg"></div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0">All Users</h3>
+          <select id="userFilter" onchange="loadUsers()">
+            <option value="">All Roles</option>
+            <option value="student">Students</option>
+            <option value="teacher">Teachers</option>
+            <option value="admin">Admins</option>
+          </select>
+        </div>
+        <table id="usersTable"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section id="view-courses" style="display:none">
+      <h1>Courses</h1>
+      <p class="page-subtitle">Create courses and assign teachers.</p>
+
+      <div class="card">
+        <h3>Add Course</h3>
+        <div class="form-row">
+          <div><label>Course Name</label><input type="text" id="newCourseName" /></div>
+          <div><label>Course Code</label><input type="text" id="newCourseCode" placeholder="e.g. CS101" /></div>
+          <div><label>Teacher</label><select id="newCourseTeacher"></select></div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="createCourse()">Add Course</button>
+        <div id="courseMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3>All Courses</h3>
+        <table id="coursesTable"><thead><tr><th>Course</th><th>Code</th><th>Teacher</th><th></th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section id="view-fees" style="display:none">
+      <h1>Fees</h1>
+      <p class="page-subtitle">Assign fee records to students.</p>
+
+      <div class="card">
+        <h3>Add Fee Record</h3>
+        <div class="form-row">
+          <div><label>Student</label><select id="feeStudent"></select></div>
+          <div><label>Description</label><input type="text" id="feeDescription" placeholder="e.g. Tuition Fee" /></div>
+        </div>
+        <div class="form-row">
+          <div><label>Amount</label><input type="number" id="feeAmount" /></div>
+          <div><label>Due Date</label><input type="date" id="feeDueDate" /></div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="createFee()">Add Fee</button>
+        <div id="feeMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3>All Fee Records</h3>
+        <table id="feesTable"><thead><tr><th>Student</th><th>Description</th><th>Amount</th><th>Due Date</th><th>Status</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section id="view-timetable" style="display:none">
+      <h1>Timetable</h1>
+      <p class="page-subtitle">Schedule classes for each course.</p>
+
+      <div class="card">
+        <h3>Add Timetable Entry</h3>
+        <div class="form-row">
+          <div><label>Course</label><select id="ttCourse"></select></div>
+          <div><label>Day</label>
+            <select id="ttDay">
+              <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+              <option>Thursday</option><option>Friday</option><option>Saturday</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div><label>Start Time</label><input type="time" id="ttStart" /></div>
+          <div><label>End Time</label><input type="time" id="ttEnd" /></div>
+          <div><label>Room</label><input type="text" id="ttRoom" placeholder="e.g. Room 204" /></div>
+        </div>
+        <button class="btn" style="margin-top:16px" onclick="createTimetableEntry()">Add Entry</button>
+        <div id="ttMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3>Full Timetable</h3>
+        <table id="timetableTable"><thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Room</th></tr></thead><tbody></tbody></table>
+      </div>
+    </section>
+
+    <section id="view-notifications" style="display:none">
+      <h1>Notifications</h1>
+      <p class="page-subtitle">Broadcast an announcement.</p>
+
+      <div class="card">
+        <div class="form-row">
+          <div><label>Title</label><input type="text" id="notifTitle" /></div>
+          <div><label>Audience</label>
+            <select id="notifAudience">
+              <option value="all">Everyone</option>
+              <option value="student">Students</option>
+              <option value="teacher">Teachers</option>
+              <option value="admin">Admins</option>
+            </select>
+          </div>
+        </div>
+        <label>Message</label>
+        <textarea id="notifMessage" rows="4"></textarea>
+        <button class="btn" style="margin-top:16px" onclick="postNotification()">Post</button>
+        <div id="notifMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Notifications</h3>
+        <div id="notificationsList"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
